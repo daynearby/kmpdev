@@ -40,6 +40,8 @@
 | 2026-08-06 | 生成 4 份项目文档（README/BUILD_CONFIG/GETTING_STARTED/reference-resource） | 已完成 |
 | 2026-08-06 | 生成 6 个模块 DOMAIN.md | 已完成 |
 | 2026-10-09 | 修复 iOS 编译失败并接通 CocoaPods 集成（iOS 入口迁至 `:app`、framework 统一为 `Shared`、Podfile/podspec 接入、移除 Xcode 旧 `Compile Kotlin Framework` 脚本、feature framework 名去冒号） | 编译通过（提交 `587b06e`） |
+| 2026-10-17 | 统一各模块 compileSdk 为 37（`:core`/`:app`/`:feature:*` 原为 36.1，与 `:shared`、androidx.core 1.19.0、mmkv-kotlin 的 AAR 元数据要求冲突） | `assembleDebug` + `assembleRelease` 通过 |
+| 2026-10-23 | iOS 启动装配：`IosAppInit.kt` 依序初始化日志 → MMKV（沙箱 Documents）→ Koin；补充 `pod 'kmp_xlog'` 解决 Mars XLog 原生库链接失败 | 模拟器运行通过（MMKV 初始化日志正常、进程无崩溃） |
 
 ---
 

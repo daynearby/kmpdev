@@ -8,6 +8,9 @@ target 'iosApp' do
   # Pods for iosApp
   pod 'MMKV'
 
+  # kmp-xlog 的 iOS 原生实现（Mars XLog），版本需与 Gradle 依赖 1.5.0 保持一致
+  pod 'kmp_xlog', '~> 1.5.0'
+
   # KMP 入口模块（静态 framework，打包 app/shared/core/feature 全部 Kotlin 代码）
   pod 'app', :path => '../app'
 

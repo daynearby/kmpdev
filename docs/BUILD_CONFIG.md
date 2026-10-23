@@ -91,13 +91,14 @@ iOS 壳 `:iosApp` 通过 CocoaPods 加载 KMP 产出的静态 framework；Kotlin
 |----|----|
 | 集成方式 | CocoaPods（`:app` 应用 `kotlin.cocoapods` 插件） |
 | Podfile | `iosApp/Podfile`（`platform :ios, '15.0'`、`use_frameworks!`） |
-| Pods 依赖 | `pod 'MMKV'`、`pod 'app', :path => '../app'`（KMP 入口模块） |
+| Pods 依赖 | `pod 'MMKV'`、`pod 'kmp_xlog', '~> 1.5.0'`（Mars XLog 原生库，版本需与 Gradle `kmp-xlog` 一致）、`pod 'app', :path => '../app'`（KMP 入口模块） |
 | framework | `baseName = "Shared"`、`isStatic = true`，对应 Swift `import Shared` |
 | deploymentTarget | 15.0；Podfile `post_install` 统一各 Pod 的 `IPHONEOS_DEPLOYMENT_TARGET = 15.0`（MMKV 等声明的 13.0 会报错） |
 | podspec | 由 Gradle 生成：`app/app.podspec` / `core/core.podspec` / `shared/shared.podspec` |
 | Xcode 工作区 | `iosApp/iosApp.xcworkspace`（含 `iosApp.xcodeproj` + `Pods/Pods.xcodeproj`） |
 | framework 构建 | podspec `script_phases` 调用 `./gradlew :app:syncFramework`；已移除 Xcode 旧 `Compile Kotlin Framework` 脚本阶段 |
 | 应用配置 | `iosApp/Configuration/Config.xcconfig`：`PRODUCT_NAME=RT`、`PRODUCT_BUNDLE_IDENTIFIER=com.example.rt.RT`、`MARKETING_VERSION=1.0` |
+| 应用初始化 | `app/src/iosMain/.../IosAppInit.kt`：进入 Compose 前依次执行 日志（kermit + XLog）→ MMKV（根目录为沙箱 Documents）→ `startKoin`（app/core/shared/feature 模块），对应 Android `androidApp/App.kt#onCreate` |
 
 > - iOS 入口 `MainViewController()` 位于 `:app` 的 `iosMain`（`com.example.kmpdev.app.MainViewController`），由 `iosApp/iosApp/ContentView.swift` 调用（`MainViewControllerKt.MainViewController()`）；该入口从 `:shared` 迁来，避免 `App()` 所在的 `:app` 反向依赖 `:shared` 造成循环引用。
 > - framework 名称不含冒号：`feature:home` / `feature:user` 的 framework baseName 分别取 `homeKit` / `userKit`。
@@ -119,5 +120,7 @@ iOS 壳 `:iosApp` 通过 CocoaPods 加载 KMP 产出的静态 framework；Kotlin
 | 1.0.0 | 修复 Koin 依赖初始化遗漏 | `cdbfab3` |
 | 1.0.0 | 修复 iOS 编译失败并接通 CocoaPods 集成（入口迁至 `:app`、framework 统一 `Shared`、Podfile/podspec 接入） | `587b06e` |
 | 1.0.0 | gitignore 忽略 Pods 与 Xcode 用户状态文件 | `318b23e` |
+| 1.0.0 | 统一各模块 compileSdk 为 37（修复 AAR 元数据校验失败） | 本次提交 |
+| 1.0.0 | iOS 启动装配：MMKV/Koin 初始化 + `pod 'kmp_xlog'`（Mars XLog 原生库） | 本次提交 |
 
 依赖版本号集中管理于 `gradle/libs.versions.toml` 的 `[versions]`，升级统一在此修改并同步各模块引用。
