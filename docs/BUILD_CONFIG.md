@@ -98,7 +98,7 @@ iOS 壳 `:iosApp` 通过 CocoaPods 加载 KMP 产出的静态 framework；Kotlin
 | Xcode 工作区 | `iosApp/iosApp.xcworkspace`（含 `iosApp.xcodeproj` + `Pods/Pods.xcodeproj`） |
 | framework 构建 | podspec `script_phases` 调用 `./gradlew :app:syncFramework`；已移除 Xcode 旧 `Compile Kotlin Framework` 脚本阶段 |
 | 应用配置 | `iosApp/Configuration/Config.xcconfig`：`PRODUCT_NAME=RT`、`PRODUCT_BUNDLE_IDENTIFIER=com.example.rt.RT`、`MARKETING_VERSION=1.0` |
-| 应用初始化 | `app/src/iosMain/.../IosAppInit.kt`：进入 Compose 前依次执行 日志（kermit + XLog）→ MMKV（根目录为沙箱 Documents）→ `startKoin`（app/core/shared/feature 模块），对应 Android `androidApp/App.kt#onCreate` |
+| 应用初始化 | Swift `iOSApp.swift#init` 调用 Kotlin `IosAppInitKt.setupIosApp()`（`app/src/iosMain/.../IosAppInit.kt`），依次执行 日志（kermit + XLog）→ MMKV（根目录为沙箱 Documents）→ `startKoin`（app/core/shared/feature 模块），对应 Android `androidApp/App.kt#onCreate`；函数名不能以 `init` 开头，否则 Kotlin/Native 导出到 Swift 会被改名为 `doXxx` |
 
 > - iOS 入口 `MainViewController()` 位于 `:app` 的 `iosMain`（`com.example.kmpdev.app.MainViewController`），由 `iosApp/iosApp/ContentView.swift` 调用（`MainViewControllerKt.MainViewController()`）；该入口从 `:shared` 迁来，避免 `App()` 所在的 `:app` 反向依赖 `:shared` 造成循环引用。
 > - framework 名称不含冒号：`feature:home` / `feature:user` 的 framework baseName 分别取 `homeKit` / `userKit`。

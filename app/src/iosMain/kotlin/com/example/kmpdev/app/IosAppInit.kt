@@ -40,9 +40,12 @@ private fun documentsDirectory(): String =
         ?: error("无法获取 iOS Documents 目录，MMKV 初始化失败")
 
 /**
- * 幂等初始化：首次进入 Compose 前调用，重复调用直接返回。
+ * 幂等初始化：由 Swift `iOSApp.swift#init` 在 App 启动时调用，重复调用直接返回。
+ *
+ * 注意：函数名不能以 `init` 开头，否则 Kotlin/Native 导出到 Swift 时会被改名
+ * （如 `initIosApp` → `doInitIosApp`），违背 Swift 的 init 家族命名规则。
  */
-fun initIosApp() {
+fun setupIosApp() {
     if (KoinPlatform.getKoinOrNull() != null) return
 
     val documentsDir = documentsDirectory()

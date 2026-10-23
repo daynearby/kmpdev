@@ -5,9 +5,9 @@ import platform.UIKit.UIViewController
 
 /**
  * iOS UI 入口，由 Swift 侧 `ContentView.swift` 调用。
- * 进入 Compose 前先完成 MMKV / Koin 等应用级初始化。
+ *
+ * 应用级初始化（日志 / MMKV / Koin）已在 Swift 的 `iOSApp.swift#init`
+ * 中通过 `IosAppInitKt.setupIosApp()` 完成，这里只负责创建 Compose 控制器。
  */
-fun MainViewController(): UIViewController {
-    initIosApp()
-    return ComposeUIViewController { App() }
-}
+fun MainViewController(): UIViewController =
+    ComposeUIViewController { App() }
