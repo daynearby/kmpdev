@@ -20,12 +20,8 @@ kotlin {
     // See: https://kotlinlang.org/docs/multiplatform-discover-project.html#targets
     android {
         namespace = "com.example.kmpdev.app"
-        compileSdk {
-            version = release(36) {
-                minorApiLevel = 1
-            }
-        }
-        minSdk = 24
+        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        minSdk = libs.versions.android.minSdk.get().toInt()
 
         // 关键修复：androidLibrary 目标默认不会把 Compose 资源打包进 AAR，
         // 导致 androidApp 合并到空的 composeResources，运行时 Res.drawable.* 找不到资源。
@@ -94,6 +90,7 @@ kotlin {
                 implementation(libs.kotlin.stdlib)
                 // Add KMP dependencies here
                 implementation(projects.feature.home)
+                implementation(projects.feature.user)
                 implementation(projects.shared)
 
                 implementation(libs.compose.foundation)
