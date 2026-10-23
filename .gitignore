@@ -25,6 +25,12 @@
 /temp/*
 /.kotlin/*
 
+# ai rule
+/androidAgentRulev2
+/docs
+AGENTS.md
+
+
 # iOS / Xcode
 # CocoaPods 安装产物（由 Podfile.lock + pod install 重建）
 iosApp/Pods/
