@@ -6,8 +6,8 @@
 
 ## 项目方向
 
- 方案1，全部UI使用Compose，业务逻辑、基础功能使用 Kotlin Multiplatform，（:core + :shared + 业务:feature:*模块 + :app + :androidApp / :iosApp）
- 方案2，UI使用各平台控件，这样可以保持对应平台的UI特性，业务逻辑、基础功能使用 Kotlin Multiplatform，（:core + :shared + 业务:feature:* 模块 +  android UI / iOS UI 直接调用）
+ 方案1，全部UI使用Compose，业务逻辑、基础功能使用 Kotlin Multiplatform，（:core + :domain + 业务:feature:* 模块 + :app + :androidApp / :iosApp）
+ 方案2，UI使用各平台控件，这样可以保持对应平台的UI特性，业务逻辑、基础功能使用 Kotlin Multiplatform，（:core + :domain + 业务:feature:* 模块 +  android UI / iOS UI 直接调用）
 > 现在先试试方案1，尝试完再尝试方案2。
 > 方案1 compose UI在iOS上渲染也还行，但毕竟是Skia 引擎确实不如原生，质感不好，截图到去对比就比较明显。
 > 方案2可以保持对应平台原生UI特性，似乎这个更加理想。
@@ -54,13 +54,13 @@
          │
     ┌────┼────┐
     ▼    ▼    ▼
-:feature:*  …  …              ← 业务功能模块，依赖 :shared
+:feature:*  …  …              ← 业务功能模块，依赖 :domain
          │
          ▼
-      :shared                 ← 业务共享：Repository接口 + 导航抽象 + 公共路由 + UI 基类
+      :domain                 ← 领域层：跨feature模型、Repository接口、UseCase、DI（不含 UI）
          │
          ▼
-       :core                  ← 基础设施：日志/数据库/缓存/网络/策略，纯kmp。
+       :core                  ← 基础设施：日志/数据库/缓存/网络/策略 + UI基座（主题/ViewModel）
 ```
 
 ### 方案2的结构
@@ -71,13 +71,13 @@ android原生 / iOS原生        ←  使用原生UI、路由、图片加载
          ▼
     ┌────┼────┐
     ▼    ▼    ▼
-:feature:*  …  …              ← 业务功能模块，Koin 注入聚合，提供数据监听、更新接口，依赖 :shared
+:feature:*  …  …              ← 业务功能模块，Koin 注入聚合，提供数据监听、更新接口，依赖 :domain
          │
          ▼
-      :shared                 ← 业务共享：Repository接口、抽象接口
+      :domain                 ← 领域层：Repository接口、领域模型、UseCase
          │
          ▼
-       :core                  ← 基础设施：日志/数据库/缓存/网络/策略，纯kmp。
+       :core                  ← 基础设施：日志/数据库/缓存/网络/策略 + UI基座（主题/ViewModel）
 ```
 
 ## 技术选型
