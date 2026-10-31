@@ -8,8 +8,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.kmpdev.app.ui.screen.MainScreen
 import com.example.kmpdev.app.ui.screen.Router
+import com.example.kmpdev.home.ui.HomeScreen
 
 
 @Composable
@@ -26,7 +26,7 @@ fun App() {
             modifier = Modifier.padding(innerPadding)
         ) {
             composable(route = Router.Home.name) {
-                MainScreen()
+                HomeScreen()
             }
         }
 

@@ -8,11 +8,6 @@ plugins {
     alias(libs.plugins.androidLint)
 }
 
-compose.resources {
-    publicResClass = true
-    generateResClass = always
-}
-
 kotlin {
 
     // Target declarations - add or remove as needed below. These define
@@ -98,7 +93,6 @@ kotlin {
                 implementation(libs.compose.uiToolingPreview)
                 implementation(libs.compose.ui)
                 implementation(libs.compose.runtime)
-                implementation(compose.components.resources)
 
                 implementation(libs.koin.core)
                 implementation(libs.koin.compose)

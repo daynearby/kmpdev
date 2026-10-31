@@ -1,4 +1,4 @@
-package com.example.kmpdev.app.ui.screen
+package com.example.kmpdev.home.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
@@ -28,13 +28,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.kmpdev.core.ui.theme.RTTheme
+import com.example.kmpdev.home.generated.resources.Res
+import com.example.kmpdev.home.generated.resources.ic_android
 import org.jetbrains.compose.resources.painterResource
-import rt.app.generated.resources.Res
-import rt.app.generated.resources.ic_android
 
 @Composable
 @Preview
-fun MainScreen() {
+fun HomeScreen() {
     //val getFeedUseCase = koinInject<GetFeedUseCase>()
     RTTheme {
         var showContent by remember { mutableStateOf(false) }

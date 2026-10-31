@@ -9,6 +9,11 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+compose.resources {
+    // 显式指定生成包名，避免按工程名推导出不稳定的包名
+    packageOfResClass = "com.example.kmpdev.home.generated.resources"
+}
+
 kotlin {
 
     // Target declarations - add or remove as needed below. These define
@@ -65,6 +70,11 @@ kotlin {
                 implementation(projects.shared)
                 implementation(projects.core)
                 implementation(libs.compose.runtime)
+                implementation(libs.compose.foundation)
+                implementation(libs.compose.material3)
+                implementation(libs.compose.ui)
+                implementation(libs.compose.uiToolingPreview)
+                implementation(compose.components.resources)
                 implementation(libs.koin.core)
                 implementation(libs.koin.compose)
                 implementation(libs.ktorfit.lib)
