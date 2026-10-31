@@ -3,7 +3,7 @@ package com.example.kmpdev.app.di
 import com.example.kmpdev.core.app.RequestParams
 import com.example.kmpdev.core.util.AppConfig
 import com.example.kmpdev.home.di.homeModule
-import com.example.rt.di.shareModule
+import com.example.kmpdev.domain.di.domainModule
 import com.example.user.di.userModule
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
@@ -21,14 +21,14 @@ val appParamsModule = module {
 }
 
 /**
- * 根装配：聚合 core + shared + feature 全部模块。
+ * 根装配：聚合 core + domain + feature 全部模块。
  *
  * 各平台壳（:androidApp / :iosApp）只负责初始化顺序（日志 → MMKV）与
  * startKoin 的 platform 上下文，再 `modules(rootModule)` 一行接入。
  * 新增 feature 模块时，仅需在下方 [Module.plus] 链追加对应 module。
  */
 val rootModule: List<Module> =
-    appParamsModule + coreAssembly + shareModule + userModule + homeModule
+    appParamsModule + coreAssembly + domainModule + userModule + homeModule
 
 /**
  * core 的 per-platform 装配（coreModule + coreModuleAndroid/IOS）。

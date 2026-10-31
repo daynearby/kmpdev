@@ -1,12 +1,12 @@
-package com.example.rt.domain.usecase
+package com.example.kmpdev.domain.usecase
 
 import com.example.kmpdev.core.cache.CachePolicy
 import com.example.kmpdev.core.network.CacheThenNetworkStrategy
 import com.example.kmpdev.core.network.RequestResult
-import com.example.rt.domain.model.LoginRequest
-import com.example.rt.domain.model.LoginResponse
-import com.example.rt.domain.model.ResponseBody
-import com.example.rt.domain.repository.AuthApi
+import com.example.kmpdev.domain.model.LoginRequest
+import com.example.kmpdev.domain.model.LoginResponse
+import com.example.kmpdev.domain.model.ResponseBody
+import com.example.kmpdev.domain.repository.AuthApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 

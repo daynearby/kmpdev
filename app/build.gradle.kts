@@ -84,7 +84,7 @@ kotlin {
                 implementation(projects.core)
                 implementation(projects.feature.home)
                 implementation(projects.feature.user)
-                implementation(projects.shared)
+                implementation(projects.domain)
 
                 implementation(libs.compose.foundation)
                 implementation(libs.navigation.compose.kmp)

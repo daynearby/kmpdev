@@ -30,7 +30,7 @@ dependencyResolutionManagement {
 }
 
 include(":androidApp")
-include(":shared")
+include(":domain")
 include(":core")
 include(":app")
 include(":feature:home")

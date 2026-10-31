@@ -9,7 +9,7 @@ plugins {
 kotlin {
     
     android {
-       namespace = "com.example.rt.shared"
+       namespace = "com.example.kmpdev.domain"
        compileSdk = libs.versions.android.compileSdk.get().toInt()
        minSdk = libs.versions.android.minSdk.get().toInt()
     
@@ -27,7 +27,7 @@ kotlin {
 
    // 不能命名为 "Shared"：:app 的 cocoapods.framework baseName 即 "Shared"（Swift import Shared），
    // 此处需保持独立名称，避免两个模块产出同名 framework 冲突
-   val xcfName = "sharedKit"
+   val xcfName = "domainKit"
     /*iosX64 {
         binaries.framework {
             baseName = xcfName

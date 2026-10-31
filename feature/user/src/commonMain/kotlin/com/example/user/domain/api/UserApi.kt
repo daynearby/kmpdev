@@ -1,7 +1,7 @@
 package com.example.user.domain.api
 
-import com.example.rt.domain.model.ResponseBody
-import com.example.rt.domain.model.User
+import com.example.kmpdev.domain.model.ResponseBody
+import com.example.kmpdev.domain.model.User
 import de.jensklingenberg.ktorfit.http.GET
 import de.jensklingenberg.ktorfit.http.Path
 

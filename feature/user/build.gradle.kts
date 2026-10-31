@@ -59,7 +59,7 @@ kotlin {
             dependencies {
                 implementation(libs.kotlin.stdlib)
                 // Add KMP dependencies here
-                implementation(projects.shared)
+                implementation(projects.domain)
                 implementation(projects.core)
                 implementation(libs.compose.runtime)
                 implementation(libs.koin.core)

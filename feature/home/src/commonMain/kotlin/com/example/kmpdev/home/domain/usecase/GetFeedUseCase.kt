@@ -6,7 +6,7 @@ import com.example.kmpdev.core.network.RequestResult
 import com.example.kmpdev.home.domain.model.Page
 import com.example.kmpdev.home.domain.model.TestModel
 import com.example.kmpdev.home.domain.repository.HomeRepository
-import com.example.rt.domain.model.ResponseBody
+import com.example.kmpdev.domain.model.ResponseBody
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.buildJsonObject

@@ -1,7 +1,7 @@
-package com.example.rt.domain.usecase
+package com.example.kmpdev.domain.usecase
 
-import com.example.rt.domain.model.User
-import com.example.rt.domain.repository.UserRepository
+import com.example.kmpdev.domain.model.User
+import com.example.kmpdev.domain.repository.UserRepository
 
 /**
  * 保存用户到本地（不走网络，不进缓存策略）

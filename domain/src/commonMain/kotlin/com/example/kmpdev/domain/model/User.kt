@@ -1,4 +1,4 @@
-package com.example.rt.domain.model
+package com.example.kmpdev.domain.model
 
 import kotlinx.serialization.Serializable
 

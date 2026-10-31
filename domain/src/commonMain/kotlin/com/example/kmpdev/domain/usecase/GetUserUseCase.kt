@@ -1,10 +1,10 @@
-package com.example.rt.domain.usecase
+package com.example.kmpdev.domain.usecase
 
 import com.example.kmpdev.core.cache.CachePolicy
 import com.example.kmpdev.core.network.CacheThenNetworkStrategy
 import com.example.kmpdev.core.network.RequestResult
-import com.example.rt.domain.model.User
-import com.example.rt.domain.repository.UserRepository
+import com.example.kmpdev.domain.model.User
+import com.example.kmpdev.domain.repository.UserRepository
 import kotlinx.coroutines.flow.Flow
 
 /**

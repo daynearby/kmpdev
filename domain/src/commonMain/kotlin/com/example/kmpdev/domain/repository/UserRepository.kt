@@ -1,9 +1,9 @@
-package com.example.rt.domain.repository
+package com.example.kmpdev.domain.repository
 
-import com.example.rt.domain.model.User
+import com.example.kmpdev.domain.model.User
 
 /**
- * 用户数据仓库接口（定义于 shared，ViewModel/UseCase 只依赖接口）
+ * 用户数据仓库接口（定义于 domain，ViewModel/UseCase 只依赖接口）
  *
  * 实现位于 :feature:user（面向接口编程 + DI）。
  */

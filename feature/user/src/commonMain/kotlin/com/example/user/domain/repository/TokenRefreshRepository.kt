@@ -1,7 +1,7 @@
 package com.example.user.domain.repository
 
 import com.example.kmpdev.core.network.auth.AuthToken
-import com.example.rt.domain.model.ResponseBody
+import com.example.kmpdev.domain.model.ResponseBody
 import de.jensklingenberg.ktorfit.http.Body
 import de.jensklingenberg.ktorfit.http.POST
 
