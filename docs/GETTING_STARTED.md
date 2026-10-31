@@ -79,6 +79,8 @@ RT/
 
 > iOS 目标部署版本为 15.0（`Podfile` 的 `post_install` 统一各 Pod 的 `IPHONEOS_DEPLOYMENT_TARGET`）。CocoaPods 集成时 framework 名为 `Shared`（直接 framework 目标名为 `appKit`）。
 
+完整集成依赖清单与 Kotlin / Swift 侧调用链见 [BUILD_CONFIG.md](BUILD_CONFIG.md) 第五节（添加依赖 → 声明接口/方法 → 具体调用）。
+
 ## 六、如何新增模块
 
 1. **新建目录**：按 `feature/<name>` 或顶层模块命名规范创建模块目录（如 `feature/order`），命名使用 kebab-case。
