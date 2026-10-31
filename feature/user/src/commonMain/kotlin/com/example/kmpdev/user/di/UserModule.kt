@@ -1,18 +1,18 @@
-package com.example.user.di
+package com.example.kmpdev.user.di
 
 import com.example.kmpdev.core.cache.CacheManager
 import com.example.kmpdev.core.network.auth.TokenRefresher
 import com.example.kmpdev.domain.repository.AuthApi
 import com.example.kmpdev.domain.repository.UserRepository
-import com.example.user.data.AuthApiImpl
-import com.example.user.data.UserRepositoryImpl
-import com.example.user.domain.api.AuthApiKtorfit
-import com.example.user.domain.api.UserApi
-import com.example.user.domain.api.createAuthApiKtorfit
-import com.example.user.domain.api.createUserApi
-import com.example.user.domain.repository.TokenRefreshRepository
-import com.example.user.domain.repository.createTokenRefreshRepository
-import com.example.user.domain.usecase.TokenRefreshUseCase
+import com.example.kmpdev.user.data.AuthApiImpl
+import com.example.kmpdev.user.data.UserRepositoryImpl
+import com.example.kmpdev.user.domain.api.AuthApiKtorfit
+import com.example.kmpdev.user.domain.api.UserApi
+import com.example.kmpdev.user.domain.api.createAuthApiKtorfit
+import com.example.kmpdev.user.domain.api.createUserApi
+import com.example.kmpdev.user.domain.repository.TokenRefreshRepository
+import com.example.kmpdev.user.domain.repository.createTokenRefreshRepository
+import com.example.kmpdev.user.domain.usecase.TokenRefreshUseCase
 import de.jensklingenberg.ktorfit.Ktorfit
 import org.koin.dsl.module
 

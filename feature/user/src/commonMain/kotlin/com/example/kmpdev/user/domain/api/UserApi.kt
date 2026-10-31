@@ -1,4 +1,4 @@
-package com.example.user.domain.api
+package com.example.kmpdev.user.domain.api
 
 import com.example.kmpdev.domain.model.ResponseBody
 import com.example.kmpdev.domain.model.User

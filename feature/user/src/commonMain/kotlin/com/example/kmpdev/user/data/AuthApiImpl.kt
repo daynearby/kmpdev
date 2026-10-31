@@ -1,10 +1,10 @@
-package com.example.user.data
+package com.example.kmpdev.user.data
 
 import com.example.kmpdev.domain.model.LoginRequest
 import com.example.kmpdev.domain.model.LoginResponse
 import com.example.kmpdev.domain.model.ResponseBody
 import com.example.kmpdev.domain.repository.AuthApi
-import com.example.user.domain.api.AuthApiKtorfit
+import com.example.kmpdev.user.domain.api.AuthApiKtorfit
 
 /**
  * domain [AuthApi] 的 feature 实现，委托给 Ktorfit 接口。

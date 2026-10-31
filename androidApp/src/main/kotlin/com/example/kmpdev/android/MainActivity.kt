@@ -1,4 +1,4 @@
-package com.example.rt
+package com.example.kmpdev.android
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity

@@ -1,9 +1,9 @@
-package com.example.user.data
+package com.example.kmpdev.user.data
 
 import com.example.kmpdev.core.cache.CacheManager
 import com.example.kmpdev.domain.model.User
 import com.example.kmpdev.domain.repository.UserRepository
-import com.example.user.domain.api.UserApi
+import com.example.kmpdev.user.domain.api.UserApi
 import kotlinx.serialization.json.Json
 
 /**

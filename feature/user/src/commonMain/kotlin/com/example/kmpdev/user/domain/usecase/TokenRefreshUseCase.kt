@@ -1,8 +1,8 @@
-package com.example.user.domain.usecase
+package com.example.kmpdev.user.domain.usecase
 
 import com.example.kmpdev.core.network.auth.AuthToken
 import com.example.kmpdev.core.network.auth.TokenRefresher
-import com.example.user.domain.repository.TokenRefreshRepository
+import com.example.kmpdev.user.domain.repository.TokenRefreshRepository
 
 /**
  * 执行token刷新的实际接口

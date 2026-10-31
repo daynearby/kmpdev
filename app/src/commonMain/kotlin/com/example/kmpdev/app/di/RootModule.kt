@@ -4,7 +4,7 @@ import com.example.kmpdev.core.app.RequestParams
 import com.example.kmpdev.core.util.AppConfig
 import com.example.kmpdev.home.di.homeModule
 import com.example.kmpdev.domain.di.domainModule
-import com.example.user.di.userModule
+import com.example.kmpdev.user.di.userModule
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
 import org.koin.dsl.module

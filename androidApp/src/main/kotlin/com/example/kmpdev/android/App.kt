@@ -1,4 +1,4 @@
-package com.example.rt
+package com.example.kmpdev.android
 
 import android.app.Application
 import com.example.kmpdev.app.setupAndroidApp

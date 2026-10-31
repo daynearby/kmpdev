@@ -1,4 +1,4 @@
-package com.example.user.domain.repository
+package com.example.kmpdev.user.domain.repository
 
 import com.example.kmpdev.core.network.auth.AuthToken
 import com.example.kmpdev.domain.model.ResponseBody
