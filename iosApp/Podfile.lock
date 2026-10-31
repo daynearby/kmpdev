@@ -8,7 +8,7 @@ PODS:
 DEPENDENCIES:
   - app (from `../app`)
   - kmp_xlog (~> 1.5.0)
-  - MMKV
+  - MMKV (~> 2.0)
 
 SPEC REPOS:
   trunk:
@@ -26,6 +26,6 @@ SPEC CHECKSUMS:
   MMKV: d37bccee64404d7c3e1457fabd9368e78d69a80f
   MMKVCore: a58d2ce5b580948122e85be3ddf378c9b1ef739e
 
-PODFILE CHECKSUM: ebadcf7a059b59e23ba3dd19f98bf0b1790adef4
+PODFILE CHECKSUM: db75ee37bd2cd6dd833a0c3b7f9fb57fcc9b045e
 
 COCOAPODS: 1.17.0

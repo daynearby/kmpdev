@@ -6,7 +6,8 @@ target 'iosApp' do
   use_frameworks!
 
   # Pods for iosApp
-  pod 'MMKV'
+  # 版本需与 Gradle 侧 com.tencent:mmkv（libs.versions.toml 的 mmkv = 2.4.2）一致，~> 2.0 允许同主版本补丁升级
+  pod 'MMKV', '~> 2.0'
 
   # kmp-xlog 的 iOS 原生实现（Mars XLog），版本需与 Gradle 依赖 1.5.0 保持一致
   pod 'kmp_xlog', '~> 1.5.0'

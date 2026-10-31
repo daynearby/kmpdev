@@ -30,9 +30,6 @@ kotlin {
             enable = true
         }
 
-        withHostTestBuilder {
-        }
-
         withDeviceTestBuilder {
             sourceSetTreeName = "test"
         }.configure {
@@ -89,6 +86,7 @@ kotlin {
             dependencies {
                 implementation(libs.kotlin.stdlib)
                 // Add KMP dependencies here
+                implementation(projects.core)
                 implementation(projects.feature.home)
                 implementation(projects.feature.user)
                 implementation(projects.shared)

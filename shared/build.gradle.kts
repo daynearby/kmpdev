@@ -6,7 +6,6 @@ plugins {
     alias(libs.plugins.android.kmp.library)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.kotlin.cocoapods)
 }
 
 kotlin {
@@ -28,7 +27,9 @@ kotlin {
        }
     }
 
-   val xcfName = "Shared"
+   // 不能命名为 "Shared"：:app 的 cocoapods.framework baseName 即 "Shared"（Swift import Shared），
+   // 此处需保持独立名称，避免两个模块产出同名 framework 冲突
+   val xcfName = "sharedKit"
     /*iosX64 {
         binaries.framework {
             baseName = xcfName
@@ -45,10 +46,6 @@ kotlin {
         binaries.framework {
             baseName = xcfName
         }
-    }
-
-    cocoapods {
-        version = "1.17.0"
     }
 
     sourceSets {

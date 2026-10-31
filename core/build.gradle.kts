@@ -2,8 +2,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.compose.multiplatform)
-    alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.android.kmp.library)
     alias(libs.plugins.sqldelight)
@@ -23,16 +21,8 @@ kotlin {
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
 
-        withHostTestBuilder {
-        }
-
         androidResources {
             enable = true
-        }
-        withDeviceTestBuilder {
-            sourceSetTreeName = "test"
-        }.configure {
-            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         }
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_21)
@@ -67,11 +57,6 @@ kotlin {
         }
     }
 
-//    cocoapods {
-//        pod("MMKV") {
-//            version = "2.4.1"
-//        }
-//    }
     // 需要苹果电脑环境支持
     cocoapods {
         version = "1.17.0"
@@ -99,7 +84,6 @@ kotlin {
                 implementation(libs.sqldelight.runtime)
                 implementation(libs.mmkv.kotlin)
                 implementation(libs.koin.core)
-                implementation(libs.compose.runtime)
 
             }
         }
@@ -123,18 +107,9 @@ kotlin {
                 implementation(libs.androidx.core.ktx)
                 implementation(libs.koin.core)
                 implementation(libs.koin.android)
-                implementation(libs.koin.compose)
                 implementation(libs.mmkv)
                 implementation(libs.kmp.xlog)
 
-            }
-        }
-
-        getByName("androidDeviceTest") {
-            dependencies {
-                implementation(libs.androidx.core)
-                implementation(libs.androidx.runner)
-                implementation(libs.androidx.testExt.junit)
             }
         }
 
