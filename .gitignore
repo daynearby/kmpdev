@@ -40,3 +40,6 @@ xcuserdata/
 *.xcuserdatad/
 
 
+
+# 模块域说明（Agent 生成文档，本地保留）
+DOMAIN.md
