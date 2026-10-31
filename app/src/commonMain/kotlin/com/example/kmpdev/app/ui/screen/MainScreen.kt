@@ -27,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.kmpdev.app.Greeting
 import com.example.kmpdev.app.ui.theme.RTTheme
 import org.jetbrains.compose.resources.painterResource
 import rt.app.generated.resources.Res
@@ -84,14 +83,13 @@ fun MainScreen() {
             }
             Spacer(modifier = Modifier.height(8.dp))
             AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Image(painter = painterResource(Res.drawable.ic_android), null)
 
-                    Text("Compose: $greeting")
+                    Text("Compose Multiplatform")
                 }
             }
         }
