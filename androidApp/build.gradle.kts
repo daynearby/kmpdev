@@ -12,18 +12,13 @@ kotlin {
     }
 }
 dependencies {
-    implementation(projects.core)
+    // 壳层只依赖装配模块：初始化与 DI 聚合均封装在 :app
     implementation(projects.app)
-    implementation(projects.shared)
-     implementation(projects.feature.home)
-     implementation(projects.feature.user)
 
     implementation(libs.androidx.activity.compose)
 
     implementation(libs.compose.uiToolingPreview)
-    implementation(libs.koin.android)
     debugImplementation(libs.compose.uiTooling)
-
 }
 
 android {

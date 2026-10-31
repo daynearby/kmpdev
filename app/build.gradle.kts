@@ -111,6 +111,8 @@ kotlin {
                 // commonMain by default and will correctly pull the Android artifacts of any KMP
                 // dependencies declared in commonMain.
                 implementation(libs.kotlinx.coroutines.android)
+                // setupAndroidApp 需要 androidContext 注册
+                implementation(libs.koin.android)
             }
         }
 
