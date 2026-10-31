@@ -3,6 +3,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.compose.multiplatform)
+    alias(libs.plugins.compose.compiler)
     alias(libs.plugins.android.kmp.library)
     alias(libs.plugins.sqldelight)
     alias(libs.plugins.ksp)
@@ -85,6 +87,10 @@ kotlin {
                 implementation(libs.mmkv.kotlin)
                 implementation(libs.koin.core)
 
+                // UI 基座：跨 feature 复用的主题与 ViewModel 基类
+                implementation(libs.compose.runtime)
+                implementation(libs.compose.foundation)
+                implementation(libs.compose.material3)
             }
         }
 

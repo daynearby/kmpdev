@@ -27,7 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.kmpdev.app.ui.theme.RTTheme
+import com.example.kmpdev.core.ui.theme.RTTheme
 import org.jetbrains.compose.resources.painterResource
 import rt.app.generated.resources.Res
 import rt.app.generated.resources.ic_android

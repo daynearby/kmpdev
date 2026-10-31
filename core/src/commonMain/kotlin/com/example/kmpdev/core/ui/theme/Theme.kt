@@ -1,4 +1,4 @@
-package com.example.kmpdev.app.ui.theme
+package com.example.kmpdev.core.ui.theme
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.isSystemInDarkTheme

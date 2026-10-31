@@ -1,4 +1,4 @@
-package com.example.rt.ui.viewmodel
+package com.example.kmpdev.core.ui.viewmodel
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

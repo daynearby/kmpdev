@@ -2,7 +2,7 @@ package com.example.kmpdev.home.ui
 
 import com.example.kmpdev.home.domain.model.TestModel
 import com.example.kmpdev.home.domain.usecase.GetFeedUseCase
-import com.example.rt.ui.viewmodel.RTViewModel
+import com.example.kmpdev.core.ui.viewmodel.RTViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

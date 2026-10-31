@@ -1,4 +1,4 @@
-package com.example.rt.ui.viewmodel
+package com.example.kmpdev.core.ui.viewmodel
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
