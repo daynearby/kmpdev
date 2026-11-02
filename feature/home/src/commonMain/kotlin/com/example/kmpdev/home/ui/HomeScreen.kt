@@ -27,7 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.kmpdev.core.ui.theme.RTTheme
+import com.example.kmpdev.core.ui.theme.RTDarkPressTheme
 import com.example.kmpdev.home.generated.resources.Res
 import com.example.kmpdev.home.generated.resources.ic_android
 import org.jetbrains.compose.resources.painterResource
@@ -36,7 +36,7 @@ import org.jetbrains.compose.resources.painterResource
 @Preview
 fun HomeScreen() {
     //val getFeedUseCase = koinInject<GetFeedUseCase>()
-    RTTheme {
+    RTDarkPressTheme {
         var showContent by remember { mutableStateOf(false) }
         /* val use = rememberRTViewModel {
            HomeViewModel(getFeedUseCase)

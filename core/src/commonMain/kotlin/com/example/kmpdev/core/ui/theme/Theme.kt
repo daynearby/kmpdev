@@ -37,3 +37,25 @@ fun RTTheme(
         }
     )
 }
+
+
+/**
+ * 点击有深色效果，现在默认色是Color.Bule,
+ * 其实一般用主题色或者直接用黑色
+ */
+@Composable
+fun RTDarkPressTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit
+) {
+    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+    MaterialTheme(
+        colorScheme = colorScheme,
+        typography = RTTypography,
+        content = {
+            CompositionLocalProvider(LocalIndication provides DarkPressIndication) {
+                content()
+            }
+        }
+    )
+}
