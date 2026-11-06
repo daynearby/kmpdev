@@ -90,7 +90,7 @@ android原生 / iOS原生        ←  使用原生UI、路由、图片加载
 | **DI** | Koin | 4.0.0 | KMP生态最成熟的DI框架 |
 | **日志门面** | Kermit | 2.0.4 | Touchlab 出品，社区成熟，默认对接各平台原生日志 |
 | **本地日志存储** | kmp-xlog | 1.5.0 | 基于腾讯Mars XLog封装 |
-| **数据库** | SQLDelight | 2.0.2 | 成熟框架，现在没用，或许后面会等ROOM成熟 |
+| **数据库** | SQLDelight | 2.1.0 | KMP 场景可用，编译期生成强类型 Queries，Android/iOS 双端已验证（建表 + CRUD） |
 | **KV 缓存** | MMKV-Kotlin | 1.3.2 | 携程基于微信的mmkv封装的门面，还需要引入mmkv的依赖 |
 | **安全存储** | 自己实现（通过expect/actual） | — | AndroidKeyStore / Keychain |
 | **网络请求** | Ktor Client + Ktorfit | 3.5.1 / 2.7.5 | Ktor 底层引擎 + Ktorfit 类型安全注解包装（Retrofit 风格），KSP 代码生成 |
@@ -196,7 +196,7 @@ class CacheWriteConfig(
 
 > iOS 编译已修复并接通 CocoaPods 集成（iOS 入口迁移至 `:app`、framework 统一为 `Shared`、Podfile/podspec 接入，见提交 `587b06e`）。
 > 模拟器已经验证 / 真机运行验证仍待后续处理。
-> 10-29 复核：MMKV 持久化、导航（类型安全 + 鉴权重定向）已验证；剩余 SQLDelight 数据库验证与 iOS 真机验证（详见 [docs/PLAN.md](docs/PLAN.md)）。
+> 11-06 复核：MMKV 持久化、导航（类型安全 + 鉴权重定向）、SQLDelight（建表 + CRUD，Android/iOS 模拟器）均已验证；剩余 iOS 真机验证（详见 [docs/PLAN.md](docs/PLAN.md)）。
 
 | 模块 | 验证项 | 验证方式 | 预期结果 |状态|
 |:---|:---|:---|:---|:---|
@@ -204,8 +204,8 @@ class CacheWriteConfig(
 | | 模拟器 / 真机运行 | Xcode Run `iosApp` scheme | App 正常启动 |⚠️ 模拟器✅（10-23 启动正常无崩溃），真机⏳（待新 Mac） |
 | **日志** | Kermit 输出 | Android 模拟器运行，查看 Logcat | 看到 Kermit 输出的日志 |✅|
 | | kmp-xlog 持久化 | 检查日志文件目录 | 日志文件生成成功 |✅|
-| **数据库** | SQLDelight 表创建 | 运行初始化代码 | 数据库文件生成，表结构正确 |⏳ |
-| | 数据 CRUD | 调用 Repository API | 增删改查正常 |⏳ |
+| **数据库** | SQLDelight 表创建 | 运行初始化代码 | 数据库文件生成，表结构正确 |✅（11-06 Android 模拟器 + iOS 模拟器验证：`rt.db` 生成、`note` 表结构正确、`user_version=1`） |
+| | 数据 CRUD | 调用 Repository API | 增删改查正常 |✅（11-06 两端自检通过：insert→select→update→delete，删除后 count=0） |
 | **KV 缓存** | MMKV 读写 | 调用 CacheManager API | 数据正确读写 |✅|
 | | 持久化验证 | 重启应用后读取 | 数据依然存在 |✅（10-29 复验通过） |
 | **安全存储** | 自封装安全存储 | 调用 SecureStorage API | 敏感数据加密存储 |✅|
