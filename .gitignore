@@ -27,7 +27,11 @@
 
 # ai rule
 /androidAgentRulev2
-/docs
+# docs 默认本地保留，仅纳入需要随代码共享的技能文档
+/docs/*
+!/docs/skills/
+/docs/skills/*
+!/docs/skills/sqldelight-SKILL.md
 AGENTS.md
 
 
