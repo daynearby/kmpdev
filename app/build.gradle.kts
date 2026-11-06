@@ -66,9 +66,15 @@ kotlin {
         version = "1.17.0"
         ios.deploymentTarget = "15.0"
         podfile = project.file("../iosApp/Podfile")
+        // 静态 framework 的链接参数需经 podspec 传给宿主 App，
+        // 否则 SQLDelight native-driver 的 sqlite3 符号在宿主链接期报 undefined symbols
+        extraSpecAttributes["libraries"] = "'c++', 'sqlite3'"
         framework {
             baseName = "Shared"                    // ★ 与 Swift 侧 import Shared 一致（框架名即模块名）
             isStatic = true
+            // SQLDelight native-driver 的 cinterop 需要系统 libsqlite3；
+            // 静态 framework 场景下该链接参数需经 podspec 传给宿主 App
+            linkerOpts("-lsqlite3")
         }
     }
     // Source set declarations.

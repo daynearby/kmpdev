@@ -7,7 +7,6 @@ Pod::Spec.new do |spec|
     spec.license                  = ''
     spec.summary                  = 'App assembly module'
     spec.vendored_frameworks      = 'build/cocoapods/framework/Shared.framework'
-    spec.libraries                = 'c++'
     spec.ios.deployment_target    = '15.0'
     if !Dir.exist?('build/cocoapods/framework/Shared.framework') || Dir.empty?('build/cocoapods/framework/Shared.framework')
         raise "
@@ -43,4 +42,5 @@ Pod::Spec.new do |spec|
         }
     ]
     spec.resources = ['build/compose/cocoapods/compose-resources']
+    spec.libraries = 'c++', 'sqlite3'
 end
