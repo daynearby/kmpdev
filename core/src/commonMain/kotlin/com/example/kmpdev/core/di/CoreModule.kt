@@ -4,6 +4,8 @@ import com.ctrip.flight.mmkv.defaultMMKV
 import com.example.kmpdev.core.app.AppVersion
 import com.example.kmpdev.core.cache.CacheManager
 import com.example.kmpdev.core.cache.MMKVCacheManagerImpl
+import com.example.kmpdev.core.database.CoreDatabase
+import com.example.kmpdev.core.database.DatabaseDriverFactory
 import com.example.kmpdev.core.network.CacheThenNetworkStrategy
 import com.example.kmpdev.core.network.auth.AuthCoordinator
 import com.example.kmpdev.core.network.auth.AuthRetryHandler
@@ -42,4 +44,7 @@ val coreModule = module {
     single { TokenRefreshManager(get(), get()) }   // token刷新
     single { AuthRetryHandler(get(), get()) }      // 401→刷新→重试 完整链路
 
+    // ── 数据库（SQLDelight）：驱动由平台模块提供，建库时自动执行 .sq 中的 CREATE TABLE ──
+    single { CoreDatabase(get<DatabaseDriverFactory>().createDriver()) }
+    single { get<CoreDatabase>().noteQueries }
 }

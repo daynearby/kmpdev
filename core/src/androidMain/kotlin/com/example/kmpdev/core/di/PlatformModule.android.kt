@@ -6,6 +6,7 @@ import android.os.Build
 import androidx.core.content.getSystemService
 import com.example.kmpdev.core.app.AppVersion
 import com.example.kmpdev.core.cache.SecureStorage
+import com.example.kmpdev.core.database.DatabaseDriverFactory
 import com.tencent.mmkv.MMKV
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
@@ -17,6 +18,7 @@ import org.koin.dsl.module
 val coreModuleAndroid = module {
     single<AppVersion> { AppVersion(androidContext()) }
     single { SecureStorage(androidContext()) }
+    single { DatabaseDriverFactory(androidContext()) }
 }
 
 class PlatformConfig(private val context: Context) {
