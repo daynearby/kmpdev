@@ -27,6 +27,7 @@ sqldelight = "2.1.0"
 mmkv-kmp = "1.3.2"
 mmkv = "2.4.2"
 koin = "4.0.0"
+media3 = "1.11.1"
 navigation-kmp = "2.9.1"
 lifecycle = "2.9.0"
 kotest = "5.9.0"
@@ -57,6 +58,11 @@ ktorfit-ksp = { module = "de.jensklingenberg.ktorfit:ktorfit-ksp", version.ref =
 # Coil 3
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
+
+# Media3（Android 播放内核，仅 androidMain 使用）
+media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
+media3-ui = { module = "androidx.media3:media3-ui", version.ref = "media3" }
+media3-ui-compose = { module = "androidx.media3:media3-ui-compose", version.ref = "media3" }
 
 # Logging
 kermit = { module = "co.touchlab:kermit", version.ref = "kermit" }
