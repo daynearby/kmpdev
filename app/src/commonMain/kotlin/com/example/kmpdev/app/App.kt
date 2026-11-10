@@ -1,5 +1,6 @@
 package com.example.kmpdev.app
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -10,6 +11,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.kmpdev.app.ui.screen.Router
 import com.example.kmpdev.home.ui.HomeScreen
+import com.example.kmpdev.player.ui.PlayerScreen
 
 
 @Composable
@@ -23,10 +25,16 @@ fun App() {
         NavHost(
             navController = navController,
             startDestination = Router.Home.name,
-            modifier = Modifier.padding(innerPadding)
         ) {
             composable(route = Router.Home.name) {
-                HomeScreen()
+                // 首页沿用 Scaffold 的安全区 padding；
+                // 播放器页需要铺满全屏（自绘沉浸式控制层），因此padding下沉到页面内部
+                Box(modifier = Modifier.padding(innerPadding)) {
+                    HomeScreen(onOpenPlayer = { navController.navigate(Router.Player.name) })
+                }
+            }
+            composable(route = Router.Player.name) {
+                PlayerScreen(onBack = { navController.popBackStack() })
             }
         }
 

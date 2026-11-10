@@ -4,6 +4,7 @@ import com.example.kmpdev.core.app.RequestParams
 import com.example.kmpdev.core.util.AppConfig
 import com.example.kmpdev.home.di.homeModule
 import com.example.kmpdev.domain.di.domainModule
+import com.example.kmpdev.player.di.playerModule
 import com.example.kmpdev.user.di.userModule
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
@@ -28,7 +29,7 @@ val appParamsModule = module {
  * 新增 feature 模块时，仅需在下方 [Module.plus] 链追加对应 module。
  */
 val rootModule: List<Module> =
-    appParamsModule + coreAssembly + domainModule + userModule + homeModule
+    appParamsModule + coreAssembly + domainModule + userModule + homeModule + playerModule
 
 /**
  * core 的 per-platform 装配（coreModule + coreModuleAndroid/IOS）。

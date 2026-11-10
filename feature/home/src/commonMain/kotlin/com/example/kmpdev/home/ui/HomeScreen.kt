@@ -34,7 +34,7 @@ import org.jetbrains.compose.resources.painterResource
 
 @Composable
 @Preview
-fun HomeScreen() {
+fun HomeScreen(onOpenPlayer: () -> Unit = {}) {
     //val getFeedUseCase = koinInject<GetFeedUseCase>()
     RTDarkPressTheme {
         var showContent by remember { mutableStateOf(false) }
@@ -80,6 +80,15 @@ fun HomeScreen() {
                 shape = ButtonDefaults.textShape
             ) {
                 Text("Click me!")
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            // 播放器模块入口：仅通过导航进入，不与首页业务耦合
+            Button(
+                onClick = onOpenPlayer,
+                Modifier.fillMaxWidth(),
+                shape = ButtonDefaults.textShape
+            ) {
+                Text("打开视频播放器")
             }
             Spacer(modifier = Modifier.height(8.dp))
             AnimatedVisibility(showContent) {

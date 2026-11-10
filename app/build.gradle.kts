@@ -89,6 +89,7 @@ kotlin {
                 // Add KMP dependencies here
                 implementation(projects.core)
                 implementation(projects.feature.home)
+                implementation(projects.feature.player)
                 implementation(projects.feature.user)
                 implementation(projects.domain)
 
