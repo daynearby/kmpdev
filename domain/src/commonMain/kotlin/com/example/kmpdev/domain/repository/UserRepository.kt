@@ -13,4 +13,7 @@ interface UserRepository {
 
     /** 保存到本地（当前用 CacheManager 持久化 JSON；后续可替换为 SQLDelight） */
     suspend fun saveUserLocally(user: User)
+
+    /** 读取本地保存的用户，不存在或解析失败时返回 null */
+    suspend fun readUserLocally(id: String): User?
 }

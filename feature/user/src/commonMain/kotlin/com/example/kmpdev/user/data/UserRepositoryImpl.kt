@@ -28,6 +28,16 @@ class UserRepositoryImpl(
     }
 
     override suspend fun saveUserLocally(user: User) {
-        cacheManager.put("local:user:${user.id}", json.encodeToString(user))
+        cacheManager.put(KEY_PREFIX + user.id, json.encodeToString(user))
+    }
+
+    override suspend fun readUserLocally(id: String): User? {
+        val raw = cacheManager.getString(KEY_PREFIX + id)
+        if (raw.isBlank()) return null
+        return runCatching { json.decodeFromString<User>(raw) }.getOrNull()
+    }
+
+    private companion object {
+        const val KEY_PREFIX = "local:user:"
     }
 }

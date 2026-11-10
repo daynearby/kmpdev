@@ -5,6 +5,7 @@ import com.example.kmpdev.domain.repository.AuthApi
 import com.example.kmpdev.domain.repository.UserRepository
 import com.example.kmpdev.domain.usecase.GetUserUseCase
 import com.example.kmpdev.domain.usecase.LoginUseCase
+import com.example.kmpdev.domain.usecase.ReadUserUseCase
 import com.example.kmpdev.domain.usecase.SaveUserUseCase
 import org.koin.dsl.module
 
@@ -19,4 +20,5 @@ val domainModule = module {
     factory { GetUserUseCase(repository = get(), strategy = get()) }
     factory { LoginUseCase(strategy = get(), authApi = get()) }
     factory { SaveUserUseCase(repository = get()) }
+    factory { ReadUserUseCase(repository = get()) }
 }
