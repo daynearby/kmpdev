@@ -63,7 +63,7 @@ class CacheThenNetworkStrategy(
      * @param fetcher  Ktorfit 挂起方法（正常返回对象，不返回 HttpResponse）
      */
     suspend inline fun <reified T> execute(
-        policy: CachePolicy,
+        policy: CachePolicy = CachePolicy.NO_CACHE,
         cacheKey: String = "",
         ttlSeconds: Long = 300,
         noinline fetcher: suspend () -> T
