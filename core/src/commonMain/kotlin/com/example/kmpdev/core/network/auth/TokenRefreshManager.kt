@@ -21,31 +21,30 @@ class TokenRefreshManager(
         val currentToken = tokenManager.getAccessToken()
         if (currentToken != null) return currentToken  // fast path
 
-        refreshMutex.withLock {
+        return refreshMutex.withLock {
             val currentToken = tokenManager.getAccessToken()
             if (currentToken != null) return currentToken  // fast path
 
-            return refreshMutex.withLock {
-                // ★ 双重检查始终执行：另一个并发 401 可能已刷新完成并保存了新 token
-                val doubleCheck = tokenManager.getAccessToken()
-                if (doubleCheck != null) return@withLock doubleCheck
+            // ★ 双重检查：另一个并发 401 可能已刷新完成并保存了新 token。
+            // Mutex 不可重入，双重检查必须与刷新逻辑处于同一把锁内，不能再嵌套 withLock。
+            val doubleCheck = tokenManager.getAccessToken()
+            if (doubleCheck != null) return@withLock doubleCheck
 
-                // 执行刷新,refreshToken不存在只能进行重新登录
-                val refreshToken = tokenManager.getRefreshToken() ?: run {
-                    tokenManager.clearTokens()
-                    return@withLock null
-                }
+            // 执行刷新,refreshToken不存在只能进行重新登录
+            val refreshToken = tokenManager.getRefreshToken() ?: run {
+                tokenManager.clearTokens()
+                return@withLock null
+            }
 
-                try {
-                    val result = tokenRefresher.refresh(refreshToken)
-                    tokenManager.saveTokens(result.accessToken, result.refreshToken)
-                    result.accessToken
-                } catch (e: Exception) {
-                    // 1. 刷新失败 → 清除accessToken，可能是网络原因，下次再次重试，
-                    // 2. 根据服务端返回的刷新结果进行判断refreshToken是否过期
-                    tokenManager.clearAccessToken()
-                    null
-                }
+            try {
+                val result = tokenRefresher.refresh(refreshToken)
+                tokenManager.saveTokens(result.accessToken, result.refreshToken)
+                result.accessToken
+            } catch (e: Exception) {
+                // 1. 刷新失败 → 清除accessToken，可能是网络原因，下次再次重试，
+                // 2. 根据服务端返回的刷新结果进行判断refreshToken是否过期
+                tokenManager.clearAccessToken()
+                null
             }
         }
     }
