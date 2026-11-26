@@ -32,6 +32,7 @@ dependencyResolutionManagement {
 include(":androidApp")
 include(":domain")
 include(":core")
+include(":core-ui")
 include(":app")
 include(":feature:home")
 include(":feature:user")

@@ -69,6 +69,7 @@ kotlin {
                 // Add KMP dependencies here
                 implementation(projects.domain)
                 implementation(projects.core)
+                implementation(projects.coreUi)
                 implementation(libs.compose.runtime)
                 implementation(libs.compose.foundation)
                 implementation(libs.compose.material3)
