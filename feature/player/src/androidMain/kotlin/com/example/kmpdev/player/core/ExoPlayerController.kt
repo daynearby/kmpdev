@@ -308,6 +308,7 @@ private fun PlaybackException.toPlayerError(): PlayerError = when (errorCode) {
  *
  * 真机不存在 goldfish 解码器，命中 early-return，候选顺序与默认行为完全一致。
  */
+@androidx.annotation.OptIn(UnstableApi::class)
 private object EmulatorFriendlyCodecSelector : MediaCodecSelector {
     override fun getDecoderInfos(
         mimeType: String,
