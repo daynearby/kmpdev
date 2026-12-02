@@ -236,29 +236,6 @@ class CacheWriteConfig(
 | **导航** | Navigation Compose KMP 类型安全 | 编译检查路由 | 编译期类型检查通过 |✅（10-29 验证通过） |
 | | 拦截器鉴权 | 未登录点击需登录页面 | 自动重定向到登录页 |⚠️ 鉴权失效信号已发出，登录 UI 尚未落地 |
 
-### 进度总览（截至 2026-12）
-
-**已完成**
-
-- 技术栈验证：Ktorfit + MMKV（含持久化）+ Koin + SQLDelight（建表 + CRUD，Android/iOS 双端）+ 日志。
-- 双端运行：Android `assembleDebug` / `assembleRelease` 通过；iOS CocoaPods 集成、模拟器与真机运行通过。
-- 架构整治（11-26）：7 模块 lint 全覆盖，拆出 `:core-ui`，media3 lint error 9 → 0，清理闲置依赖。
-- 功能模块：`:feature:home`（首页 + 播放器入口）、`:feature:user`（Token 刷新 / 本地用户）、`:feature:player`（Android Media3 / iOS AVPlayer 双端内核）已接入路由。
-
-**当前状态**：无进行中的开发任务；HEAD 为 `51c5c89`（清理空 SQLDelight 文件）。
-
-**待办（结构性改造）**
-
-- P1：`domain → core` 反演为端口接口，避免领域层直接依赖基础设施（方案见 [优化报告](docs/optimize/lint-architecture-audit_2026-11-26.md)）。
-- P1：`:feature:home` 内的领域抽象（`HomeRepository` / `GetFeedUseCase` 等）收敛到 `:domain`。
-- P2：各模块 JVM target 统一为 21。
-
-**尚未落地**
-
-- 鉴权失效后的登录 UI：`AuthCoordinator.loginRequired` 已发出信号，但 `App()` 尚未订阅、无登录页。
-- 首页 ViewModel / UseCase 调用目前在 `HomeScreen` 中注释，仅展示控件；`:feature:user` 无 UI 层。
-- 测试代码为空（Kotest / mockative 仅在版本目录声明）；播放器播放列表、后台播放、画中画、离线缓存等能力未实现。
-
 ## 构建与运行
 
 Android：
