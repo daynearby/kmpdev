@@ -1,5 +1,7 @@
 # kmpdev
 
+> **所属域**: 核心域 | **加载策略**: 必加载
+
 一个Kotlin-Multiplatform项目，支持android、iOS，后面还会支持鸿蒙（快手已经在上面实践了），一套代码多端用，并且性能跟原生差不多，只有类型转换的一小开销，作为跨平台方向更加合适。
 
 另外腾讯的Kuikly是基于Kotlin MultiPlatform(KMP)构建的跨端开发框架，面向客户端开发的全新跨端解决方案， 可以使用 Kotlin 原生开发语言创建Android、iOS、鸿蒙、Web、小程序应用。
@@ -44,7 +46,7 @@
 | **Repository Pattern** | 数据源抽象，统一数据访问入口 | Domain ↔ Data |
 | **UDF（单向数据流）** | 数据只能单向流动，状态变化可预测 | 跨所有层 |
 
-### 方案1的结构
+### 方案1的结构（当前采用）
 
 ```
 :androidApp / :iosApp        ← 壳工程（仅初始化 + 调用 App()）
@@ -54,16 +56,17 @@
          │
     ┌────┼────┐
     ▼    ▼    ▼
-:feature:*  …  …              ← 业务功能模块，依赖 :domain
+:feature:*                    ← 业务功能模块（:home / :user / :player），依赖 :domain
          │
          ▼
-      :domain                 ← 领域层：跨feature模型、Repository接口、UseCase、DI（不含 UI）
+      :domain                 ← 领域层：跨 feature 模型、Repository 接口、UseCase、DI（不含 UI）
          │
-         ▼
-       :core                  ← 基础设施：日志/数据库/缓存/网络/策略 + UI基座（主题/ViewModel）
+    ┌────┴────┐
+    ▼         ▼
+  :core     :core-ui          ← 基础设施（网络/缓存/数据库/日志/DI）｜ Compose UI 基座（主题/ViewModel）
 ```
 
-### 方案2的结构
+### 方案2的结构（后续验证方向）
 
 ```
 android原生 / iOS原生        ←  使用原生UI、路由、图片加载
@@ -77,29 +80,48 @@ android原生 / iOS原生        ←  使用原生UI、路由、图片加载
       :domain                 ← 领域层：Repository接口、领域模型、UseCase
          │
          ▼
-       :core                  ← 基础设施：日志/数据库/缓存/网络/策略 + UI基座（主题/ViewModel）
+       :core                  ← 基础设施：网络/缓存/数据库/日志/DI（不含 UI）
 ```
+
+## 功能模块
+
+| 模块 | 职责 | 关键实现 |
+|:---|:---|:---|
+| `:core` | KMP 基础设施，不含 UI | Ktor/Ktorfit 网络层、`CacheThenNetworkStrategy` 缓存优先策略、401 刷新重试链、MMKV 缓存与安全存储、SQLDelight 数据库、Kermit/kmp-xlog 日志、Koin 基础装配 |
+| `:core-ui` | 纯 Compose UI 基座（11-26 从 `:core` 拆出，包名不变） | `RTTheme` / `RTDarkPressTheme`、`RTViewModel`、无涟漪按压指示 |
+| `:domain` | 跨 feature 领域层，不含 UI | `User` / `Auth` 模型、`UserRepository` / `AuthApi` 接口、`GetUserUseCase` / `LoginUseCase` / `ReadUserUseCase` / `SaveUserUseCase`、领域 DI |
+| `:feature:home` | 首页业务 | Ktorfit `/app/page` 请求 + `GetFeedUseCase` 缓存策略 + `HomeViewModel`，含图片、按钮与播放器入口 |
+| `:feature:user` | 用户与鉴权数据 | `/token/refresh` API、`TokenRefreshUseCase`（实现 core 的 `TokenRefresher`）、本地用户读取、登录/用户 Repository；暂无 UI 层 |
+| `:feature:player` | 视频播放 | commonMain 控制契约与自绘控制层；Android Media3/ExoPlayer、iOS AVPlayer 双端内核；全屏/倍速/进度/错误恢复 |
+| `:app` | 总装与导航 | 根 `App()`、Compose Navigation 类型安全 `NavHost`（当前路由：`Home`、`Player`）、Koin 根装配、Android/iOS 平台初始化 |
+| `:androidApp` / `:iosApp` | 平台壳 | Android `MainActivity.setContent { App() }`；iOS SwiftUI + `UIViewControllerRepresentable` 桥接 `MainViewController()` |
+
+> 各模块详细职责见模块目录下的 `DOMAIN.md`；模块依赖与构建配置见 [docs/BUILD_CONFIG.md](docs/BUILD_CONFIG.md)。
 
 ## 技术选型
 
 | 分类 | 方案 | 版本 | 选型理由 |
 |:---|:---|:---|:---|
-| **构建工具** | Gradle | 9.1.0+ |9.0破坏性更新，这又关联kotlin、android studio、apg版本，窒息 |
-| **AGP** | Android Gradle Plugin | 9.0.1 | 要兼容新的安卓版本，（android16->APG8.13.0,android17->AGP9.1.1） |
-| **UI 框架** | Compose Multiplatform | 1.11.1 | UI完全共享，Kotlin UI |
-| **DI** | Koin | 4.0.0 | KMP生态最成熟的DI框架 |
+| **构建工具** | Gradle Wrapper | 9.4.1 | 9.0 破坏性更新，关联 Kotlin / Android Studio / AGP 版本 |
+| **AGP** | Android Gradle Plugin | 9.2.1 | 兼容新 Android 版本（Android 16 → AGP 8.13.0，Android 17 → AGP 9.1.1） |
+| **Kotlin** | Kotlin | 2.4.0 | 与 CMP 1.11.1 / KSP 2.3.9 配套 |
+| **Android SDK** | compileSdk / minSdk / targetSdk | 37 / 24 / 37 | 10-17 统一至 37，解决 androidx.core 与 mmkv-kotlin 元数据冲突 |
+| **iOS 目标** | iosArm64 / iosSimulatorArm64 | deployment 15.0 | Xcode + CocoaPods 壳工程；当前无 desktop / JS / WASM 目标 |
+| **UI 框架** | Compose Multiplatform | 1.11.1 | UI 完全共享，Kotlin UI |
+| **DI** | Koin | 4.0.0 | KMP 生态最成熟的 DI 框架 |
 | **日志门面** | Kermit | 2.0.4 | Touchlab 出品，社区成熟，默认对接各平台原生日志 |
-| **本地日志存储** | kmp-xlog | 1.5.0 | 基于腾讯Mars XLog封装 |
-| **数据库** | SQLDelight | 2.1.0 | KMP 场景可用，编译期生成强类型 Queries，Android/iOS 双端已验证（建表 + CRUD） |
-| **KV 缓存** | MMKV-Kotlin | 1.3.2 | 携程基于微信的mmkv封装的门面，还需要引入mmkv的依赖 |
-| **安全存储** | 自己实现（通过expect/actual） | — | AndroidKeyStore / Keychain |
+| **本地日志存储** | kmp-xlog | 1.5.0 | 基于腾讯 Mars XLog 封装 |
+| **数据库** | SQLDelight | 2.1.0 | 编译期生成强类型 Queries，Android/iOS 双端已验证（建表 + CRUD） |
+| **KV 缓存** | MMKV-Kotlin | 1.3.2 | 携程基于微信 MMKV 封装的门面，仍需引入 MMKV 原生依赖 |
+| **安全存储** | 自己实现（expect/actual） | — | AndroidKeyStore / Keychain |
 | **网络请求** | Ktor Client + Ktorfit | 3.5.1 / 2.7.5 | Ktor 底层引擎 + Ktorfit 类型安全注解包装（Retrofit 风格），KSP 代码生成 |
 | **序列化** | kotlinx.serialization | 1.7.3 | 与 Ktor 3.5.1 兼容，多平台支持 |
-| **协程** | kotlinx.coroutines | 1.11.0 | 2026年5月最新稳定版，多平台支持 |
-| **图片加载** | Coil 3 | 3.4.0 | 原生支持KMP，Compose集成良好 |
+| **协程** | kotlinx.coroutines | 1.11.0 | 多平台支持 |
+| **图片加载** | Coil 3 | 3.4.0 | 已声明依赖，代码中尚未接入 |
+| **播放器** | Android Media3 (ExoPlayer) / iOS AVPlayer | 1.11.1 / 系统框架 | `commonMain` 定义统一控制契约，双端各自实现播放内核（画面载体 `PlayerSurface` / `AVPlayerLayer`），UI 不接触平台播放器类型 |
 | **导航** | Navigation Compose (KMP) | 跟随 CMP 版本 | org.jetbrains.androidx.navigation:navigation-compose，类型安全路由 |
-| **测试** | Kotest + mockative | 5.9 / 1.5 | 先写着 |
-| **错误上报** | Bugly /（海外） Sentry | 最新版 | 先写着 |
+| **测试** | Kotest + mockative | 5.9 / 1.5 | 仅声明依赖，当前无测试用例 |
+| **错误上报** | Bugly /（海外） Sentry | 最新版 | 仅选型，尚未接入 |
 
 ### 网络缓存与token刷新
 
@@ -114,7 +136,7 @@ UseCase → CacheThenNetworkStrategy.execute(policy, cacheKey, ttl, fetcher)
 │           fetcher()                     ← 不走缓存，直接网络
 │       }
 │       ├─ 成功 → emit FromNetwork
-│       ├─ AuthException → return（loginRequired 已触发弹窗）
+│       ├─ AuthException → return（loginRequired 已置位，登录 UI 待落地）
 │       └─ 其他失败 → classifyError → emit Error
 │
 └─ policy == CACHE_THEN_NETWORK           ← 用户资料/帖子列表/banner 等
@@ -154,7 +176,7 @@ UseCase → CacheThenNetworkStrategy.execute(policy, cacheKey, ttl, fetcher)
     │       │             ├─ 刷新成功 → 重试 fetcher() ✓         ← ★ 重试原始请求
     │       │             │   └─ HttpCachePlugin 写入新响应缓存
     │       │             └─ 刷新失败 → AuthCoordinator.notifyAuthExpired()
-    │       │                 └─ loginRequired = true → App() 弹登录对话框
+    │       │                 └─ loginRequired = true → 发出鉴权失效信号（登录 UI 待落地）
     │       │
     │       └─ 失败（非 401）
     │           ├─ 有缓存 → emit NetworkErrorWithCache（Toast 提示）
@@ -195,13 +217,13 @@ class CacheWriteConfig(
 ## 进度
 
 > iOS 编译已修复并接通 CocoaPods 集成（iOS 入口迁移至 `:app`、framework 统一为 `Shared`、Podfile/podspec 接入，见提交 `587b06e`）。
-> 模拟器已经验证 / 真机运行验证仍待后续处理。
-> 11-06 复核：MMKV 持久化、导航（类型安全 + 鉴权重定向）、SQLDelight（建表 + CRUD，Android/iOS 模拟器）均已验证；剩余 iOS 真机验证（详见 [docs/PLAN.md](docs/PLAN.md)）。
+> iOS 模拟器与真机均已验证；MMKV 持久化、导航（类型安全 + 鉴权重定向）、SQLDelight（建表 + CRUD，Android/iOS 模拟器）均已验证（详见 [docs/PLAN.md](docs/PLAN.md)）。
+> 11-26 复核：Lint 全量检查 + 架构分层审查完成，拆出 `:core-ui`，lint error 归零；播放器模块与双端播放内核已接入。
 
 | 模块 | 验证项 | 验证方式 | 预期结果 |状态|
 |:---|:---|:---|:---|:---|
 | **iOS** | 编译（CocoaPods 集成） | `cd iosApp && pod install` + Xcode 打开 `iosApp.xcworkspace` 构建 | 编译通过，产出 Shared.framework |✅|
-| | 模拟器 / 真机运行 | Xcode Run `iosApp` scheme | App 正常启动 |⚠️ 模拟器✅（10-23 启动正常无崩溃），真机⏳（待新 Mac） |
+| | 模拟器 / 真机运行 | Xcode Run `iosApp` scheme | App 正常启动 |✅ 模拟器（10-23）/ 真机均已验证 |
 | **日志** | Kermit 输出 | Android 模拟器运行，查看 Logcat | 看到 Kermit 输出的日志 |✅|
 | | kmp-xlog 持久化 | 检查日志文件目录 | 日志文件生成成功 |✅|
 | **数据库** | SQLDelight 表创建 | 运行初始化代码 | 数据库文件生成，表结构正确 |✅（11-06 Android 模拟器 + iOS 模拟器验证：`rt.db` 生成、`note` 表结构正确、`user_version=1`） |
@@ -212,4 +234,47 @@ class CacheWriteConfig(
 | **网络** | Ktor 请求 | 调用 HttpClient | 请求成功，响应正确 |✅|
 | | API 统一封装 | 模拟网络异常 | 正确返回 Error 状态 |✅|
 | **导航** | Navigation Compose KMP 类型安全 | 编译检查路由 | 编译期类型检查通过 |✅（10-29 验证通过） |
-| | 拦截器鉴权 | 未登录点击需登录页面 | 自动重定向到登录页 |✅（10-29 验证通过） |
+| | 拦截器鉴权 | 未登录点击需登录页面 | 自动重定向到登录页 |⚠️ 鉴权失效信号已发出，登录 UI 尚未落地 |
+
+### 进度总览（截至 2026-12）
+
+**已完成**
+
+- 技术栈验证：Ktorfit + MMKV（含持久化）+ Koin + SQLDelight（建表 + CRUD，Android/iOS 双端）+ 日志。
+- 双端运行：Android `assembleDebug` / `assembleRelease` 通过；iOS CocoaPods 集成、模拟器与真机运行通过。
+- 架构整治（11-26）：7 模块 lint 全覆盖，拆出 `:core-ui`，media3 lint error 9 → 0，清理闲置依赖。
+- 功能模块：`:feature:home`（首页 + 播放器入口）、`:feature:user`（Token 刷新 / 本地用户）、`:feature:player`（Android Media3 / iOS AVPlayer 双端内核）已接入路由。
+
+**当前状态**：无进行中的开发任务；HEAD 为 `51c5c89`（清理空 SQLDelight 文件）。
+
+**待办（结构性改造）**
+
+- P1：`domain → core` 反演为端口接口，避免领域层直接依赖基础设施（方案见 [优化报告](docs/optimize/lint-architecture-audit_2026-11-26.md)）。
+- P1：`:feature:home` 内的领域抽象（`HomeRepository` / `GetFeedUseCase` 等）收敛到 `:domain`。
+- P2：各模块 JVM target 统一为 21。
+
+**尚未落地**
+
+- 鉴权失效后的登录 UI：`AuthCoordinator.loginRequired` 已发出信号，但 `App()` 尚未订阅、无登录页。
+- 首页 ViewModel / UseCase 调用目前在 `HomeScreen` 中注释，仅展示控件；`:feature:user` 无 UI 层。
+- 测试代码为空（Kotest / mockative 仅在版本目录声明）；播放器播放列表、后台播放、画中画、离线缓存等能力未实现。
+
+## 构建与运行
+
+Android：
+
+```bash
+./gradlew :androidApp:assembleDebug      # 构建 Debug 包
+./gradlew :androidApp:installDebug       # 安装到设备
+./gradlew :domain:allTests               # 各模块单测（当前无测试用例）
+```
+
+iOS：
+
+```bash
+cd iosApp && pod install
+# 用 Xcode 打开 iosApp.xcworkspace（不是 .xcodeproj），Run "iosApp" scheme
+# Podspec 的 script_phases 会自动执行 ./gradlew :app:syncFramework 生成 Shared.framework
+```
+
+更多细节见 [BUILD_CONFIG.md](docs/BUILD_CONFIG.md) 与 [GETTING_STARTED.md](docs/GETTING_STARTED.md)。
