@@ -105,7 +105,7 @@
 				D0CCBBC55860E909D1DF0E50 /* Frameworks */,
 				298DDF43A322A9105498E441 /* Resources */,
 				A8A682DD9A946203AADB58D7 /* [CP] Embed Pods Frameworks */,
-				62F9DC5224C1377E542141C6 /* [CP] Copy Pods Resources */,
+				7A6CAC8BE42AE1D6C2101CE6 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -164,7 +164,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		62F9DC5224C1377E542141C6 /* [CP] Copy Pods Resources */ = {
+		7A6CAC8BE42AE1D6C2101CE6 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (

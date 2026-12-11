@@ -1,8 +1,8 @@
-# kmpdev
+# template
 
 > **所属域**: 核心域 | **加载策略**: 必加载
 
-一个Kotlin-Multiplatform项目，支持android、iOS，后面还会支持鸿蒙（快手已经在上面实践了），一套代码多端用，并且性能跟原生差不多，只有类型转换的一小开销，作为跨平台方向更加合适。
+一个 Kotlin Multiplatform + Compose Multiplatform 项目模板（Android / iOS 双端已验证），占位命名已模板化（基础包 `com.example.template`）。**fork 后按 [docs/TEMPLATE_GUIDE.md](docs/TEMPLATE_GUIDE.md) 可完成改名并在双端一次性运行**；共享底层逻辑或全部代码双端运行，性能跟原生差不多，只有类型转换的一小开销，作为跨平台方向更加合适。
 
 另外腾讯的Kuikly是基于Kotlin MultiPlatform(KMP)构建的跨端开发框架，面向客户端开发的全新跨端解决方案， 可以使用 Kotlin 原生开发语言创建Android、iOS、鸿蒙、Web、小程序应用。
 
@@ -87,10 +87,10 @@ android原生 / iOS原生        ←  使用原生UI、路由、图片加载
 
 | 模块 | 职责 | 关键实现 |
 |:---|:---|:---|
-| `:core` | KMP 基础设施，不含 UI | Ktor/Ktorfit 网络层、`CacheThenNetworkStrategy` 缓存优先策略、401 刷新重试链、MMKV 缓存与安全存储、SQLDelight 数据库、Kermit/kmp-xlog 日志、Koin 基础装配 |
+| `:core` | KMP 基础设施，不含 UI | Ktor/Ktorfit 网络层、`CacheThenNetworkStrategyImpl`（实现 `:domain` 端口的缓存优先策略）、401 刷新重试链、MMKV 缓存与安全存储、SQLDelight 数据库、Kermit/kmp-xlog 日志、Koin 基础装配 |
 | `:core-ui` | 纯 Compose UI 基座（11-26 从 `:core` 拆出，包名不变） | `RTTheme` / `RTDarkPressTheme`、`RTViewModel`、无涟漪按压指示 |
-| `:domain` | 跨 feature 领域层，不含 UI | `User` / `Auth` 模型、`UserRepository` / `AuthApi` 接口、`GetUserUseCase` / `LoginUseCase` / `ReadUserUseCase` / `SaveUserUseCase`、领域 DI |
-| `:feature:home` | 首页业务 | Ktorfit `/app/page` 请求 + `GetFeedUseCase` 缓存策略 + `HomeViewModel`，含图片、按钮与播放器入口 |
+| `:domain` | 跨 feature 领域层，不含 UI（最内层，无本地依赖） | 网络编排端口（`CacheThenNetworkStrategy` / `RequestResult` / `NetworkError` / `CachePolicy`）、`User` / `Auth` 模型、`Page` / `TestModel` / `ItemModel`、`UserRepository` / `AuthApi` / `HomeRepository` 接口、`GetUserUseCase` / `LoginUseCase` / `ReadUserUseCase` / `SaveUserUseCase` / `GetFeedUseCase`、领域 DI |
+| `:feature:home` | 首页业务 | Ktorfit `/app/page` 请求实现（`HomeApiKtorfit` + `HomeRepositoryImpl`，实现 `:domain` 的 `HomeRepository` 端口）+ `HomeViewModel`，含图片、按钮与播放器入口；`GetFeedUseCase` 已收敛到 `:domain` |
 | `:feature:user` | 用户与鉴权数据 | `/token/refresh` API、`TokenRefreshUseCase`（实现 core 的 `TokenRefresher`）、本地用户读取、登录/用户 Repository；暂无 UI 层 |
 | `:feature:player` | 视频播放 | commonMain 控制契约与自绘控制层；Android Media3/ExoPlayer、iOS AVPlayer 双端内核；全屏/倍速/进度/错误恢复 |
 | `:app` | 总装与导航 | 根 `App()`、Compose Navigation 类型安全 `NavHost`（当前路由：`Home`、`Player`）、Koin 根装配、Android/iOS 平台初始化 |
@@ -237,6 +237,8 @@ class CacheWriteConfig(
 | | 拦截器鉴权 | 未登录点击需登录页面 | 自动重定向到登录页 |⚠️ 鉴权失效信号已发出，登录 UI 尚未落地 |
 
 ## 构建与运行
+
+> 作为模板使用（fork → 改名 → 双端一次性运行）的完整指南见 [docs/TEMPLATE_GUIDE.md](docs/TEMPLATE_GUIDE.md)。
 
 Android：
 

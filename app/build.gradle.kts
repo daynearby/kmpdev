@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kotlin.cocoapods) // 需要macos电脑
@@ -14,9 +16,13 @@ kotlin {
     // which platforms this KMP module supports.
     // See: https://kotlinlang.org/docs/multiplatform-discover-project.html#targets
     android {
-        namespace = "com.example.kmpdev.app"
+        namespace = "com.example.template.app"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
+
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_21)
+        }
 
         // 关键修复：androidLibrary 目标默认不会把 Compose 资源打包进 AAR，
         // 导致 androidApp 合并到空的 composeResources，运行时 Res.drawable.* 找不到资源。

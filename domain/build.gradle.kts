@@ -10,7 +10,7 @@ plugins {
 kotlin {
     
     android {
-       namespace = "com.example.kmpdev.domain"
+       namespace = "com.example.template.domain"
        compileSdk = libs.versions.android.compileSdk.get().toInt()
        minSdk = libs.versions.android.minSdk.get().toInt()
     
@@ -52,8 +52,6 @@ kotlin {
             implementation(libs.kotlinx.coroutines.android)
         }
         commonMain.dependencies {
-            implementation(projects.core)
-
             implementation(libs.kotlin.stdlib)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.serialization.json)

@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kmp.library)
@@ -11,7 +13,7 @@ plugins {
 
 compose.resources {
     // 显式指定生成包名，避免按工程名推导出不稳定的包名
-    packageOfResClass = "com.example.kmpdev.home.generated.resources"
+    packageOfResClass = "com.example.template.home.generated.resources"
 }
 
 kotlin {
@@ -20,9 +22,13 @@ kotlin {
     // which platforms this KMP module supports.
     // See: https://kotlinlang.org/docs/multiplatform-discover-project.html#targets
     android {
-        namespace = "com.example.kmpdev.home"
+        namespace = "com.example.template.home"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
+
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_21)
+        }
 
 
         androidResources {
@@ -68,7 +74,6 @@ kotlin {
                 implementation(libs.kotlin.stdlib)
                 // Add KMP dependencies here
                 implementation(projects.domain)
-                implementation(projects.core)
                 implementation(projects.coreUi)
                 implementation(libs.compose.runtime)
                 implementation(libs.compose.foundation)

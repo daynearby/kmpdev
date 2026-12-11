@@ -17,7 +17,7 @@ kotlin {
     // which platforms this KMP module supports.
     // See: https://kotlinlang.org/docs/multiplatform-discover-project.html#targets
     android {
-        namespace = "com.example.kmpdev.core"
+        namespace = "com.example.template.core"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
 
@@ -69,6 +69,8 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
+                implementation(projects.domain)
+
                 implementation(libs.kotlin.stdlib)
                 // Add KMP dependencies here
 
@@ -136,7 +138,7 @@ kotlin {
 sqldelight {
     databases {
         create("CoreDatabase") {
-            packageName = "com.example.kmpdev.core.database"
+            packageName = "com.example.template.core.database"
         }
     }
 }

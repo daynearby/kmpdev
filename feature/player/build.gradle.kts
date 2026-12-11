@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kmp.library)
@@ -10,9 +12,13 @@ kotlin {
 
     // Android 目标：AGP 9 的 KMP library 插件要求配置写在 kotlin { android { } } 内
     android {
-        namespace = "com.example.kmpdev.player"
+        namespace = "com.example.template.player"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
+
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_21)
+        }
 
         androidResources {
             enable = true

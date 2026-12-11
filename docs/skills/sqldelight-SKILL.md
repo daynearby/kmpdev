@@ -83,8 +83,8 @@ core/src/commonMain/sqldelight/<packageName 的路径>/<表名首字母大写>.s
 
 | 项 | 值 |
 |---|---|
-| 文件 | `core/src/commonMain/sqldelight/com/example/kmpdev/core/database/Note.sq` |
-| 生成包 | `com.example.kmpdev.core.database` |
+| 文件 | `core/src/commonMain/sqldelight/com/example/template/core/database/Note.sq` |
+| 生成包 | `com.example.template.core.database` |
 | 生成类 | `CoreDatabase`、`NoteQueries`、`Note` |
 
 规则：
@@ -118,7 +118,7 @@ ORDER BY id DESC;
 
 ### 3.3 生成契约（真实签名）
 
-`CoreDatabase`（生成文件 `core/build/generated/sqldelight/code/CoreDatabase/commonMain/com/example/kmpdev/core/database/CoreDatabase.kt`）：
+`CoreDatabase`（生成文件 `core/build/generated/sqldelight/code/CoreDatabase/commonMain/com/example/template/core/database/CoreDatabase.kt`）：
 
 ```kotlin
 public interface CoreDatabase : Transacter {
@@ -166,7 +166,7 @@ expect class DatabaseDriverFactory {
 
 | 平台 | 路径 | 决定方 |
 |---|---|---|
-| Android | `/data/data/com.example.kmpdev.android/databases/rt.db` | `AndroidSqliteDriver` 内部 `context.getDatabasePath(name)` |
+| Android | `/data/data/com.example.template.android/databases/rt.db` | `AndroidSqliteDriver` 内部 `context.getDatabasePath(name)` |
 | iOS | `<沙箱>/Library/Application Support/databases/rt.db` | SQLiter 默认目录（不存在时自动创建） |
 
 ---
@@ -198,7 +198,7 @@ kotlin {
 sqldelight {                          // :143-149
     databases {
         create("CoreDatabase") {
-            packageName = "com.example.kmpdev.core.database"
+            packageName = "com.example.template.core.database"
         }
     }
 }
@@ -429,23 +429,23 @@ class NoteViewModel(private val repository: NoteRepository) : ViewModel()
 
 ```bash
 # Android：确认 rt.db 已生成
-adb shell run-as com.example.kmpdev.android ls -l databases
+adb shell run-as com.example.template.android ls -l databases
 
 # Android：确认表结构（需设备已安装 debug 包）
-adb shell run-as com.example.kmpdev.android sqlite3 databases/rt.db ".schema note"
+adb shell run-as com.example.template.android sqlite3 databases/rt.db ".schema note"
 
 # iOS 模拟器：确认库文件
 find ~/Library/Developer/CoreSimulator/Devices -name "rt.db" 2>/dev/null
 ```
 
 > 实测（2026-11-06）：Android 模拟器与 iOS 模拟器均已完成建表 + CRUD，结果见 5.5。部分设备无 `sqlite3` 命令，可导出库文件到本地校验：
-> `adb exec-out run-as com.example.kmpdev.android cat databases/rt.db > /tmp/rt.db`，再 `sqlite3 /tmp/rt.db ".schema"`。
+> `adb exec-out run-as com.example.template.android cat databases/rt.db > /tmp/rt.db`，再 `sqlite3 /tmp/rt.db ".schema"`。
 
 ### 5.5 实测记录（2026-11-06）
 
 | 平台 | 环境 | 库文件 | 表结构 | user_version | CRUD |
 |---|---|---|---|---|---|
-| Android | Medium_Phone（API 37） | `/data/data/com.example.kmpdev.android/databases/rt.db`（20480 B） | `note(id, title, content)` 正确 | 1 | insert(id=1) → select(count=1) → update(title=smoke2) → delete(count=0) ✅ |
+| Android | Medium_Phone（API 37） | `/data/data/com.example.template.android/databases/rt.db`（20480 B） | `note(id, title, content)` 正确 | 1 | insert(id=1) → select(count=1) → update(title=smoke2) → delete(count=0) ✅ |
 | iOS | iPhone 17（iOS 27.0） | `<沙箱>/Library/Application Support/databases/rt.db`（WAL：`-wal`/`-shm`） | `note(id, title, content)` 正确 | 1 | 同上 ✅ |
 
 验证方式：临时自检函数 `runDatabaseSmokeCheck()` 在 `setupAndroidApp` / `setupIosApp` 末尾调用一次，采集日志后移除；库文件导出后用本地 `sqlite3` 校验 `.schema` 与 `PRAGMA user_version`。
